@@ -948,7 +948,7 @@ def test_abrir_link_lista_fechada(pastas: dict[str, Path]) -> None:
     assert urls == [
         "https://aistudio.google.com/apikey",
         "https://elevenlabs.io",
-        "https://github.com/mateusmirandaia/jarvis",
+        "https://github.com/wsantunes/jarvis",
         "https://www.instagram.com/mateusmirandaia.ia/",
     ]
     assert api.abrir_link("pasta_config") is True

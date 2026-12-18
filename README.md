@@ -15,6 +15,11 @@ Feito para quem está começando: tudo explicado passo a passo, sem pagar nada
 
 > Série "Cobram pra te ensinar. Eu ensino de graça."
 
+> **Fork mantido por [Wagner Silva](https://github.com/wsantunes).** Este repositório é um fork
+> independente do projeto original de Mateus Miranda (licença MIT) e evolui por conta própria:
+> as releases, o aviso de versão nova e as issues apontam para este repositório. Os créditos
+> do autor original continuam abaixo e na licença.
+
 **Produzido por [Mateus Maia Miranda](https://github.com/mateusmirandaia)**, Engenheiro de
 Software Sênior e Especialista em IA ([@mateusmirandaia.ia](https://www.instagram.com/mateusmirandaia.ia/)).
 
@@ -131,7 +136,7 @@ de configuração. Você **não** precisa criar nem editar arquivo `.env`.
 
 ### Caminho 1 — Instalador para Windows (recomendado)
 
-> O instalador sai na página de [Releases do GitHub](https://github.com/mateusmirandaia/jarvis/releases)
+> O instalador sai na página de [Releases do GitHub](https://github.com/wsantunes/jarvis/releases)
 > quando a versão for publicada. Enquanto não houver um `Jarvis-Setup-<versão>.exe` lá, use o
 > caminho 2.
 
@@ -178,7 +183,7 @@ lugar de `python` no passo 3.
 
 - **Com Git:**
   ```powershell
-  git clone https://github.com/mateusmirandaia/jarvis.git
+  git clone https://github.com/wsantunes/jarvis.git
   cd jarvis
   ```
 - **Sem Git (ZIP):** no GitHub clique em **Code > Download ZIP** e extraia. **Atenção:** a

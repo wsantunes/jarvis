@@ -34,8 +34,8 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/mateusmirandaia/jarvis"
-Issues = "https://github.com/mateusmirandaia/jarvis/issues"
+Repository = "https://github.com/wsantunes/jarvis"
+Issues = "https://github.com/wsantunes/jarvis/issues"
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]

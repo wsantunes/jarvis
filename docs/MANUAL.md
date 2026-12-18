@@ -38,7 +38,7 @@ lembretes, olha a sua tela para explicar um erro, controla a música e o Spotify
 ## 2. Instalar
 
 1. Baixe o **`Jarvis-Setup-<versão>.exe`** na página de
-   [Releases](https://github.com/mateusmirandaia/jarvis/releases) (em **Assets**).
+   [Releases](https://github.com/wsantunes/jarvis/releases) (em **Assets**).
 2. Dê dois cliques. Se o Windows mostrar "O Windows protegeu o computador", clique em
    **Mais informações** e depois em **Executar assim mesmo** (o instalador não tem assinatura
    paga).

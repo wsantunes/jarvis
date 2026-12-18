@@ -53,7 +53,7 @@ LINKS: Mapping[str, str] = types.MappingProxyType(
     {
         "chave_google": "https://aistudio.google.com/apikey",
         "elevenlabs": "https://elevenlabs.io",
-        "repositorio": "https://github.com/mateusmirandaia/jarvis",
+        "repositorio": "https://github.com/wsantunes/jarvis",
         "instagram": "https://www.instagram.com/mateusmirandaia.ia/",
         "spotify_painel": "https://developer.spotify.com/dashboard",
     }

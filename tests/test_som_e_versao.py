@@ -354,7 +354,7 @@ def test_comparacao_e_numerica() -> None:
 def _release(tag: str = "v1.0.0", **extra: Any) -> dict[str, Any]:
     return {
         "tag_name": tag,
-        "html_url": f"https://github.com/mateusmirandaia/jarvis/releases/tag/{tag}",
+        "html_url": f"https://github.com/wsantunes/jarvis/releases/tag/{tag}",
         "draft": False,
         "prerelease": False,
         **extra,
@@ -364,7 +364,7 @@ def _release(tag: str = "v1.0.0", **extra: Any) -> dict[str, Any]:
 def test_interpretar_versao_nova() -> None:
     nova = atualizacao.interpretar(_release("v1.10.0"), atual="1.9.0")
     assert nova == VersaoNova(
-        "1.10", "https://github.com/mateusmirandaia/jarvis/releases/tag/v1.10.0"
+        "1.10", "https://github.com/wsantunes/jarvis/releases/tag/v1.10.0"
     )
 
 
@@ -380,7 +380,7 @@ def test_interpretar_mesma_ou_menor_nao_avisa(tag: str, atual: str) -> None:
     [
         _release("v9.0.0", prerelease=True),
         _release("v9.0.0", draft=True),
-        {"tag_name": "v9.0.0", "html_url": "https://github.com/mateusmirandaia/jarvis/releases"},
+        {"tag_name": "v9.0.0", "html_url": "https://github.com/wsantunes/jarvis/releases"},
         _release("v9.0.0", prerelease="false"),
         _release("v9.0.0-beta"),
         _release("<img src=x onerror=alert(1)>"),
@@ -403,28 +403,28 @@ def test_interpretar_com_versao_instalada_estranha_nao_avisa() -> None:
 @pytest.mark.parametrize(
     "url",
     [
-        "https://evil.com/mateusmirandaia/jarvis/releases",
-        "https://github.com.evil.com/mateusmirandaia/jarvis/releases",
-        "https://evil.com@github.com/mateusmirandaia/jarvis/releases",
-        "https://github.com@evil.com/mateusmirandaia/jarvis/releases",
-        "https://github.com:444/mateusmirandaia/jarvis/releases",
-        "http://github.com/mateusmirandaia/jarvis/releases",
+        "https://evil.com/wsantunes/jarvis/releases",
+        "https://github.com.evil.com/wsantunes/jarvis/releases",
+        "https://evil.com@github.com/wsantunes/jarvis/releases",
+        "https://github.com@evil.com/wsantunes/jarvis/releases",
+        "https://github.com:444/wsantunes/jarvis/releases",
+        "http://github.com/wsantunes/jarvis/releases",
         "javascript:alert(1)",
         "file:///C:/Windows/System32/cmd.exe",
         "https://github.com/outro/jarvis/releases/tag/v9.0.0",
-        "https://github.com/mateusmirandaia/jarvis-falso/releases/tag/v9.0.0",
-        "https://github.com/mateusmirandaia/jarvis/releases/download/v9.0.0/JarvisSetup.exe",
-        "https://github.com/mateusmirandaia/jarvis/releases/tag/../../../evil",
-        "https://github.com/mateusmirandaia/jarvis/releases/tag/v9?x=1",
-        "https://github.com/mateusmirandaia/jarvis/releases/tag/v9#x",
-        "https://github.com/mateusmirandaia/jarvis/releases/tag/v9 x",
-        "https://github.com/mateusmirandaia/jarvis/releases/tag/v9\\..\\x",
-        "https://github.com/mateusmirandaia/jarvis/releases/tag/v9\n",
-        "https://gіthub.com/mateusmirandaia/jarvis/releases",  # i cirilico
-        "https://GITHUB.com/mateusmirandaia/jarvis/releases",
-        "https://github.com//mateusmirandaia/jarvis/releases",
-        "https://github.com/mateusmirandaia/jarvis/releases/tag/" + "a" * 300,
-        "https://github.com/mateusmirandaia/jarvis/archive/refs/tags/v9.zip",
+        "https://github.com/wsantunes/jarvis-falso/releases/tag/v9.0.0",
+        "https://github.com/wsantunes/jarvis/releases/download/v9.0.0/JarvisSetup.exe",
+        "https://github.com/wsantunes/jarvis/releases/tag/../../../evil",
+        "https://github.com/wsantunes/jarvis/releases/tag/v9?x=1",
+        "https://github.com/wsantunes/jarvis/releases/tag/v9#x",
+        "https://github.com/wsantunes/jarvis/releases/tag/v9 x",
+        "https://github.com/wsantunes/jarvis/releases/tag/v9\\..\\x",
+        "https://github.com/wsantunes/jarvis/releases/tag/v9\n",
+        "https://gіthub.com/wsantunes/jarvis/releases",  # i cirilico
+        "https://GITHUB.com/wsantunes/jarvis/releases",
+        "https://github.com//wsantunes/jarvis/releases",
+        "https://github.com/wsantunes/jarvis/releases/tag/" + "a" * 300,
+        "https://github.com/wsantunes/jarvis/archive/refs/tags/v9.zip",
         "",
         None,
         123,
@@ -441,10 +441,10 @@ def test_url_fora_do_repo_e_recusada(url: Any) -> None:
 @pytest.mark.parametrize(
     "url",
     [
-        "https://github.com/mateusmirandaia/jarvis/releases",
-        "https://github.com/mateusmirandaia/jarvis/releases/",
-        "https://github.com/mateusmirandaia/jarvis/releases/latest",
-        "https://github.com/mateusmirandaia/jarvis/releases/tag/v1.0.0",
+        "https://github.com/wsantunes/jarvis/releases",
+        "https://github.com/wsantunes/jarvis/releases/",
+        "https://github.com/wsantunes/jarvis/releases/latest",
+        "https://github.com/wsantunes/jarvis/releases/tag/v1.0.0",
     ],
 )
 def test_url_da_release_aceita(url: str) -> None:
@@ -474,7 +474,7 @@ def test_buscar_ok_e_requisicao_limpa() -> None:
     gh = GitHubFalso(httpx.Response(200, json=_release("v1.0.0")))
     nova = atualizacao.buscar(gh.transporte, atual="0.9.0")
     assert nova == VersaoNova(
-        "1.0", "https://github.com/mateusmirandaia/jarvis/releases/tag/v1.0.0"
+        "1.0", "https://github.com/wsantunes/jarvis/releases/tag/v1.0.0"
     )
     (pedido,) = gh.pedidos
     assert pedido.method == "GET" and str(pedido.url) == URL_API
@@ -660,7 +660,7 @@ def test_ponte_avisa_so_a_versao_e_abre_o_link_guardado(pref: Path) -> None:
     _esperar_versao(api, avisos)
     assert avisos == ["99.1"]
     assert api.abrir_novidades() is True
-    assert abertos == ["https://github.com/mateusmirandaia/jarvis/releases/tag/v99.1.0"]
+    assert abertos == ["https://github.com/wsantunes/jarvis/releases/tag/v99.1.0"]
     # pagina recarregou: avisa de novo sem consultar o GitHub outra vez
     api._verificar_versao(avisos.append)
     assert avisos == ["99.1", "99.1"] and len(gh.pedidos) == 1

@@ -10,7 +10,7 @@ Regras:
 - no maximo 1 consulta por dia (a data da ultima tentativa fica em ``versao_verificada_em``);
 - sem internet, erro, resposta estranha, gigante ou demorada: silencio total (so log);
 - versao comparada como numeros (1.10.0 > 1.9.0); pre-release e rascunho sao ignorados;
-- o link so e aceito se for ``https://github.com/mateusmirandaia/jarvis/releases...``.
+- o link so e aceito se for ``https://github.com/wsantunes/jarvis/releases...``.
 
 Nenhuma funcao publica daqui levanta excecao.
 """
@@ -36,10 +36,10 @@ from jarvis.ui import preferencias
 
 logger = logging.getLogger(__name__)
 
-URL_API = "https://api.github.com/repos/mateusmirandaia/jarvis/releases/latest"
-URL_RELEASES = "https://github.com/mateusmirandaia/jarvis/releases"
+URL_API = "https://api.github.com/repos/wsantunes/jarvis/releases/latest"
+URL_RELEASES = "https://github.com/wsantunes/jarvis/releases"
 HOST_RELEASES = "github.com"
-CAMINHO_RELEASES = "/mateusmirandaia/jarvis/releases"
+CAMINHO_RELEASES = "/wsantunes/jarvis/releases"
 TIMEOUT = httpx.Timeout(6.0, connect=4.0)
 MAX_BYTES = 512 * 1024  # a resposta normal tem poucos KB (as notas da Release vem junto)
 TAG_MAX = 32
@@ -89,7 +89,7 @@ def texto_versao(versao: Versao) -> str:
 
 
 def url_release_segura(url: object) -> bool:
-    """True so para ``https://github.com/mateusmirandaia/jarvis/releases[...]`` (sem truques).
+    """True so para ``https://github.com/wsantunes/jarvis/releases[...]`` (sem truques).
 
     Recusa: outro host ou porta, usuario/senha, ``?`` ou ``#``, espacos/controle, caminho
     fora de ``/releases`` (inclusive ``..``) e endereco longo demais.

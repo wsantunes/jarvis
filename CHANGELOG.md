@@ -6,6 +6,15 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 [Versionamento Semântico](https://semver.org/lang/pt-BR/). O dia a dia do desenvolvimento está
 em [docs/DIARIO.md](docs/DIARIO.md).
 
+## [Não publicado]
+
+### Alterado
+
+- **Fork independente:** o repositório oficial passa a ser `wsantunes/jarvis`. As URLs do
+  repositório, das Releases e das issues (`pyproject.toml`, `atualizacao.py`, janela de
+  configuração, instalador, README e manuais) e a lista de links aceitos pelo aviso de versão
+  nova apontam para ele. Os créditos do autor original e a licença MIT foram mantidos.
+
 ## [1.0.2] - 2026-12-18
 
 ### Adicionado
@@ -326,8 +335,8 @@ Correção das falhas encontradas no teste de ataque de 25/11/2026 (regras compl
 - Voz opcional do ElevenLabs (o Gemini ouve e pensa, o ElevenLabs fala), com volta automática
   para a voz do Google se falhar.
 
-[Não publicado]: https://github.com/mateusmirandaia/jarvis/compare/v0.8.0...HEAD
-[0.8.0]: https://github.com/mateusmirandaia/jarvis/compare/v0.7.0...v0.8.0
-[0.7.0]: https://github.com/mateusmirandaia/jarvis/compare/v0.6.0...v0.7.0
-[0.6.0]: https://github.com/mateusmirandaia/jarvis/compare/v0.5.0...v0.6.0
-[0.5.0]: https://github.com/mateusmirandaia/jarvis/releases/tag/v0.5.0
+[Não publicado]: https://github.com/wsantunes/jarvis/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/wsantunes/jarvis/compare/v0.7.0...v0.8.0
+[0.7.0]: https://github.com/wsantunes/jarvis/compare/v0.6.0...v0.7.0
+[0.6.0]: https://github.com/wsantunes/jarvis/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/wsantunes/jarvis/releases/tag/v0.5.0

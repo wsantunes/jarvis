@@ -469,7 +469,7 @@ def test_engrenagem_abas_salvar_e_aplicar(abrir: Any, pastas: dict[str, Path]) -
     for botao in ("#cfg-abrir-repo", "#cfg-abrir-config", "#cfg-abrir-logs"):
         m.pg.click(botao)
     assert m.ate("true", 200)
-    assert m.links[0] == "https://github.com/mateusmirandaia/jarvis"
+    assert m.links[0] == "https://github.com/wsantunes/jarvis"
     assert "João Silva" in m.links[1]
     # fechar com mudanca pendente pede confirmacao
     m.pg.click("#cfg-aba-geral")
@@ -690,7 +690,7 @@ def test_aviso_de_versao_nova_link_agora_nao_e_engrenagem(
     """Saiu versao nova: aviso discreto, "ver novidades" abre SO a Release, "agora não" some."""
     from jarvis import atualizacao
 
-    url = "https://github.com/mateusmirandaia/jarvis/releases/tag/v1.10.0"
+    url = "https://github.com/wsantunes/jarvis/releases/tag/v1.10.0"
     monkeypatch.setattr(atualizacao, "buscar", lambda *a, **k: atualizacao.VersaoNova("1.10", url))
     _configurar(pastas)
     m = abrir()
