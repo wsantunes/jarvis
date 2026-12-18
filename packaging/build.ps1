@@ -4,7 +4,7 @@
 
 .DESCRIPTION
     1. cria (ou reaproveita) o ambiente de build .venv-build na raiz do projeto;
-    2. instala nele as versoes EXATAS de packaging\requirements-build.txt (Jarvis, PyInstaller
+    2. instala nele as versoes EXATAS (com hash SHA-256) de packaging\requirements-build.txt (Jarvis, PyInstaller
        e todas as dependencias) e depois o Jarvis sem dependencias extras;
     3. roda o PyInstaller com packaging\jarvis.spec (gera dist\Jarvis\Jarvis.exe);
     4. acha o ISCC.exe do Inno Setup 6 e compila packaging\jarvis.iss;

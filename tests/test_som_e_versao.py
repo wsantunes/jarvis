@@ -363,9 +363,7 @@ def _release(tag: str = "v1.0.0", **extra: Any) -> dict[str, Any]:
 
 def test_interpretar_versao_nova() -> None:
     nova = atualizacao.interpretar(_release("v1.10.0"), atual="1.9.0")
-    assert nova == VersaoNova(
-        "1.10", "https://github.com/wsantunes/jarvis/releases/tag/v1.10.0"
-    )
+    assert nova == VersaoNova("1.10", "https://github.com/wsantunes/jarvis/releases/tag/v1.10.0")
 
 
 @pytest.mark.parametrize(
@@ -473,9 +471,7 @@ class GitHubFalso:
 def test_buscar_ok_e_requisicao_limpa() -> None:
     gh = GitHubFalso(httpx.Response(200, json=_release("v1.0.0")))
     nova = atualizacao.buscar(gh.transporte, atual="0.9.0")
-    assert nova == VersaoNova(
-        "1.0", "https://github.com/wsantunes/jarvis/releases/tag/v1.0.0"
-    )
+    assert nova == VersaoNova("1.0", "https://github.com/wsantunes/jarvis/releases/tag/v1.0.0")
     (pedido,) = gh.pedidos
     assert pedido.method == "GET" and str(pedido.url) == URL_API
     assert pedido.headers["user-agent"].startswith("Jarvis/")

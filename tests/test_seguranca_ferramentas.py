@@ -888,8 +888,15 @@ def test_b1_tempo_esgotado_manda_conferir() -> None:
 def test_b2_build_usa_versoes_fixas() -> None:
     req = (RAIZ / "packaging" / "requirements-build.txt").read_text(encoding="utf-8")
     linhas = [ln.strip() for ln in req.splitlines() if ln.strip() and not ln.startswith("#")]
-    assert linhas and all(re.fullmatch(r"[A-Za-z0-9_.\-]+==[0-9][\w.]*", ln) for ln in linhas)
-    nomes = {ln.split("==")[0].lower().replace("_", "-") for ln in linhas}
+    # Cada pacote: "nome==versao \" (ou nome[extra]==versao) seguido de linhas --hash=sha256.
+    hashes = [ln for ln in linhas if ln.startswith("--hash=")]
+    pacotes = [ln.removesuffix("\\").strip() for ln in linhas if not ln.startswith("--hash=")]
+    assert pacotes and all(
+        re.fullmatch(r"[A-Za-z0-9_.\-]+(\[[a-z0-9,_\-]+\])?==[0-9][\w.]*", ln) for ln in pacotes
+    )
+    assert len(hashes) >= len(pacotes)  # todo pacote tem pelo menos um hash
+    assert all(re.fullmatch(r"--hash=sha256:[0-9a-f]{64}( \\)?", ln) for ln in hashes)
+    nomes = {ln.split("==")[0].split("[")[0].lower().replace("_", "-") for ln in pacotes}
     for dep in ("google-genai", "pywebview", "pyinstaller", "pyaudio", "send2trash", "httpx"):
         assert dep in nomes
     build = (RAIZ / "packaging" / "build.ps1").read_text(encoding="utf-8-sig")

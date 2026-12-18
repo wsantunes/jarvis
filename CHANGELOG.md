@@ -15,6 +15,13 @@ em [docs/DIARIO.md](docs/DIARIO.md).
   configuração, instalador, README e manuais) e a lista de links aceitos pelo aviso de versão
   nova apontam para ele. Os créditos do autor original e a licença MIT foram mantidos.
 
+### Segurança
+
+- `packaging/requirements-build.txt` agora traz o **hash SHA-256** de cada arquivo (49 pacotes,
+  versões inalteradas): o pip passa a recusar pacote adulterado ou trocado no PyPI.
+- As Actions do CI (`checkout`, `setup-python`) ficam fixadas pelo SHA do commit.
+- O teste do arquivo de dependências aceita o novo formato com hashes.
+
 ## [1.0.2] - 2026-12-18
 
 ### Adicionado

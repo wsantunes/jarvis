@@ -298,9 +298,12 @@ uso (carregadas das configurações ou coladas na janela), qualquer que seja o f
 
 ### Instalador
 
-- `packaging\build.ps1` instala as **versões exatas** de `packaging\requirements-build.txt`
-  (todas as dependências e o PyInstaller), instala o Jarvis com `--no-deps` e roda
-  `pip check`.
+- `packaging\build.ps1` instala as **versões exatas, com hash SHA-256**, de
+  `packaging\requirements-build.txt` (todas as dependências e o PyInstaller): o pip recusa
+  qualquer arquivo que não bata com o hash registrado. Depois instala o Jarvis com `--no-deps`
+  e roda `pip check`. Para atualizar, veja o cabeçalho do arquivo.
+- No GitHub Actions (`.github/workflows/testes.yml`) as Actions são fixadas pelo **SHA do
+  commit**, não por tag.
 - O instalador recusa instalar fora de `%LOCALAPPDATA%\Programs\Jarvis` (mesmo com
   `/DIR=`), e o desinstalador não apaga nada se o Jarvis estiver em outra pasta — porque o
   desinstalador apaga a pasta do programa inteira.
