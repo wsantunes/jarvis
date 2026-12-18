@@ -6,7 +6,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 [Versionamento Semântico](https://semver.org/lang/pt-BR/). O dia a dia do desenvolvimento está
 em [docs/DIARIO.md](docs/DIARIO.md).
 
-## [Não publicado]
+## [1.0.2] - 2026-12-18
 
 ### Alterado
 
@@ -23,8 +23,6 @@ em [docs/DIARIO.md](docs/DIARIO.md).
   versões inalteradas): o pip passa a recusar pacote adulterado ou trocado no PyPI.
 - As Actions do CI (`checkout`, `setup-python`) ficam fixadas pelo SHA do commit.
 - O teste do arquivo de dependências aceita o novo formato com hashes.
-
-## [1.0.2] - 2026-12-18
 
 ### Adicionado
 
