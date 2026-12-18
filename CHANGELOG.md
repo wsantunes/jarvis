@@ -14,6 +14,8 @@ em [docs/DIARIO.md](docs/DIARIO.md).
   repositório, das Releases e das issues (`pyproject.toml`, `atualizacao.py`, janela de
   configuração, instalador, README e manuais) e a lista de links aceitos pelo aviso de versão
   nova apontam para ele. Os créditos do autor original e a licença MIT foram mantidos.
+- O editor (`AppPublisher`) do instalador passa a ser Wagner Silva; o autor original
+  continua creditado na janela Sobre, no README e na licença.
 
 ### Segurança
 
