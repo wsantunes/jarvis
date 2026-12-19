@@ -6,6 +6,16 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 [Versionamento Semântico](https://semver.org/lang/pt-BR/). O dia a dia do desenvolvimento está
 em [docs/DIARIO.md](docs/DIARIO.md).
 
+## [Não publicado]
+
+### Adicionado
+
+- **Assinatura digital opcional do instalador:** novo `packaging/assinar.ps1`, chamado pelo
+  `build.ps1` quando `JARVIS_SIGN_THUMBPRINT` (certificado no repositório do Windows) ou
+  `JARVIS_SIGN_CMD` (comando do provedor) está definido. Assina o `Jarvis.exe` e o instalador, e o
+  SHA-256 é calculado depois da assinatura. Sem certificado, o build continua igual (com aviso).
+  Nenhum certificado ou senha fica no repositório. Veja `docs/INSTALADOR.md`.
+
 ## [1.0.2] - 2026-12-18
 
 ### Alterado

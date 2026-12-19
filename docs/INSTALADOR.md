@@ -72,9 +72,32 @@ Use um PC sem Python, ou uma máquina virtual / **Windows Sandbox** (Recursos do
 Se a janela não abrir, veja o log (abaixo). No Windows 10 antigo pode faltar o **WebView2**
 ([developer.microsoft.com/microsoft-edge/webview2](https://developer.microsoft.com/microsoft-edge/webview2/)).
 
+## Assinar o instalador (opcional)
+
+O `build.ps1` já sabe assinar o `Jarvis.exe` e o `Jarvis-Setup-<versão>.exe`; só falta um
+certificado de assinatura de código (comprado, ou de um serviço como o SignPath Foundation, que
+é gratuito para código aberto mas assina pelo CI). **Sem certificado configurado, o build
+funciona igual e o instalador sai sem assinatura** (aparece um aviso amarelo).
+
+Configure **uma** destas variáveis de ambiente antes de rodar o `build.ps1` (nunca coloque
+certificado, senha ou token no repositório):
+
+| Variável | Para quê |
+|---|---|
+| `JARVIS_SIGN_THUMBPRINT` | Impressão digital (40 caracteres) de um certificado que já está no repositório de certificados do Windows, inclusive em token USB/HSM ou em nuvem. Usa o `signtool.exe` do Windows SDK, se houver; senão, o PowerShell. |
+| `JARVIS_SIGN_CMD` | Comando completo do provedor, com `{arquivo}` no lugar do caminho (por exemplo, `signtool` com o plugin do Azure Artifact Signing). |
+| `JARVIS_SIGN_TIMESTAMP` | Servidor de carimbo de tempo (padrão `http://timestamp.digicert.com`; vazio desliga). O carimbo mantém a assinatura válida depois que o certificado vence. |
+
+O SHA-256 publicado é calculado **depois** da assinatura. Para conferir:
+`Get-AuthenticodeSignature .\Jarvis-Setup-<versão>.exe` (esperado: `Status = Valid`). O
+desinstalador que o Inno Setup coloca na pasta do programa não é assinado por este fluxo.
+
+> A assinatura tira o "editor desconhecido", mas o SmartScreen só deixa de avisar de vez quando o
+> arquivo ganha reputação com o tempo.
+
 ## Aviso do SmartScreen (instalador sem assinatura)
 
-O instalador **não tem assinatura digital** (certificado pago). Na primeira vez o Windows mostra
+Enquanto o instalador **não tiver assinatura digital** (certificado pago), na primeira vez o Windows mostra
 "O Windows protegeu o computador". Para instalar:
 
 1. Clique em **"Mais informações"**;

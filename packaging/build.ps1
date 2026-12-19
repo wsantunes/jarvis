@@ -13,6 +13,11 @@
     Uso (PowerShell, na raiz do projeto):
         powershell -ExecutionPolicy Bypass -File packaging\build.ps1
 
+.NOTES
+    Assinatura digital (opcional): defina JARVIS_SIGN_THUMBPRINT (certificado no repositorio
+    do Windows) ou JARVIS_SIGN_CMD (comando do provedor) antes de rodar; veja packaging\assinar.ps1.
+    Sem isso o build funciona igual, so que sem assinatura. Nunca coloque certificado ou senha no repositorio.
+
 .PARAMETER Python
     Comando do Python usado para criar o ambiente de build (padrao: "py -3.12", ou "python").
 
@@ -40,6 +45,16 @@ function Falhar([string]$texto) {
 }
 function Conferir([string]$etapa) {
     if ($LASTEXITCODE -ne 0) { Falhar "$etapa terminou com erro (codigo $LASTEXITCODE). Veja as mensagens acima." }
+}
+
+function Assinatura-Configurada {
+    return [bool]($env:JARVIS_SIGN_THUMBPRINT -or $env:JARVIS_SIGN_CMD)
+}
+function Assinar([string]$arquivo) {
+    if (-not (Assinatura-Configurada)) { return }
+    Escrever "Assinando $(Split-Path -Leaf $arquivo)"
+    & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "assinar.ps1") -Arquivo $arquivo
+    Conferir "A assinatura de $(Split-Path -Leaf $arquivo)"
 }
 
 $Raiz = Split-Path -Parent $PSScriptRoot
@@ -107,6 +122,12 @@ Conferir "O PyInstaller"
 $Exe = Join-Path $PastaApp "Jarvis.exe"
 if (-not (Test-Path $Exe)) { Falhar "o PyInstaller terminou, mas nao achei $Exe." }
 Escrever "Executavel pronto: $Exe"
+if (Assinatura-Configurada) {
+    Assinar $Exe
+}
+else {
+    Write-Host "AVISO: nenhum certificado configurado (JARVIS_SIGN_THUMBPRINT ou JARVIS_SIGN_CMD): o executavel e o instalador saem SEM assinatura." -ForegroundColor Yellow
+}
 
 if ($SoExecutavel) {
     Escrever "Parando aqui (-SoExecutavel). Teste abrindo $Exe"
@@ -133,6 +154,7 @@ Conferir "O Inno Setup"
 
 $Setup = Join-Path $Dist "Jarvis-Setup-$Versao.exe"
 if (-not (Test-Path $Setup)) { Falhar "o Inno Setup terminou, mas nao achei $Setup." }
+Assinar $Setup  # antes do SHA-256: o hash publicado e o do arquivo ja assinado
 
 $Hash = (Get-FileHash -Algorithm SHA256 -Path $Setup).Hash.ToLower()
 $ArquivoHash = "$Setup.sha256.txt"

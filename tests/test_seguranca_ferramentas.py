@@ -905,6 +905,27 @@ def test_b2_build_usa_versoes_fixas() -> None:
     assert "pip install $Raiz pyinstaller" not in build
 
 
+def test_b2_assinatura_opcional_sem_segredos_no_repositorio() -> None:
+    build = (RAIZ / "packaging" / "build.ps1").read_text(encoding="utf-8-sig")
+    assinar = (RAIZ / "packaging" / "assinar.ps1").read_text(encoding="utf-8-sig")
+    # O build so assina se houver certificado configurado e assina o instalador ANTES do SHA-256.
+    assert "JARVIS_SIGN_THUMBPRINT" in build and "JARVIS_SIGN_CMD" in build
+    assert build.index("Assinar $Setup") < build.index("Get-FileHash")
+    # O script de assinatura le tudo de variaveis de ambiente: nada de .pfx, senha ou token fixos.
+    assert "$env:JARVIS_SIGN_THUMBPRINT" in assinar and "$env:JARVIS_SIGN_CMD" in assinar
+    for proibido in ("-Password", "/p ", ".pfx", "ConvertTo-SecureString"):
+        assert proibido not in assinar
+    # E o repositorio nao guarda certificados nem chaves de assinatura.
+    achados = [
+        p.name
+        for pasta in ("packaging", "src", "docs", "scripts", "examples", "tests")
+        for p in (RAIZ / pasta).rglob("*")
+        if p.suffix.lower() in {".pfx", ".p12", ".snk"}
+    ]
+    assert achados == []
+    assert not any((RAIZ / nome).exists() for nome in ("cert.pfx", "certificado.pfx"))
+
+
 def test_b3_instalador_recusa_outra_pasta() -> None:
     iss = (RAIZ / "packaging" / "jarvis.iss").read_text(encoding="utf-8-sig")
     codigo = iss[iss.index("[Code]") :]
