@@ -3,6 +3,7 @@ name: Testes
 on:
   push:
   pull_request:
+  workflow_dispatch:  # permite rodar os testes a mao (aba Actions ou gh workflow run)
 
 permissions:
   contents: read
