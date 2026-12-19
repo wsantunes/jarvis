@@ -53,6 +53,12 @@ def _pasta_do_usuario_isolada(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -
         "JARVIS_VISUAL",
     ):
         monkeypatch.delenv(nome, raising=False)
+    # O cofre de credenciais do Windows fica desligado: nenhum teste le ou grava o cofre real.
+    # Os testes do cofre (test_cofre.py) instalam um cofre falso ou usam um servico de teste.
+    from jarvis import cofre
+
+    monkeypatch.setattr(cofre, "_backend", None)
+    monkeypatch.delenv("JARVIS_SEM_COFRE", raising=False)
 
 
 @pytest.fixture

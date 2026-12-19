@@ -103,6 +103,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         settings = Settings.from_env(exigir_chave=args.modo != "orb")
         log_file = setup_logging(settings.log_file)
         logger.info("Jarvis %s iniciando no modo %s", __version__, args.modo)
+        _migrar_chaves_para_cofre()
 
         if args.modo == "orb":
             _run_orb(settings)
@@ -136,6 +137,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     finally:
         _encerrar_lembretes()
     return 0
+
+
+def _migrar_chaves_para_cofre() -> None:
+    """Passa as chaves do .env do usuario para o cofre do Windows (so no Windows; sem erro)."""
+    try:
+        from jarvis import armazenamento
+
+        armazenamento.migrar_segredos_para_cofre()
+    except Exception:  # noqa: BLE001 - a migracao nunca impede o Jarvis de abrir
+        logger.warning("nao consegui migrar as chaves para o cofre", exc_info=True)
 
 
 def _encerrar_lembretes() -> None:

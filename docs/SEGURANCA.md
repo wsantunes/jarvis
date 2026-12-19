@@ -58,7 +58,7 @@ Nada é criado, movido, copiado para dentro ou apagado em:
 - **Arquivos de Programas** e **Arquivos de Programas (x86)**;
 - **ProgramData**;
 - a **pasta do próprio Jarvis** (o código ou, no instalado, `%LOCALAPPDATA%\Programs\Jarvis`);
-- a **pasta das configurações**, `%APPDATA%\Jarvis` (onde ficam o `.env` com as chaves, o
+- a **pasta das configurações**, `%APPDATA%\Jarvis` (onde ficam o `.env`, o
   `preferencias.json` e, no instalado, os logs).
 
 A verificação é feita pelo `PathGuard.is_protected()` (`src/jarvis/tools/security.py`),
@@ -84,9 +84,21 @@ Fechar **à força** só acontece quando você pede explicitamente.
 
 ## 6. Onde fica a sua chave
 
-- Quem configura pela janela: a chave do Google (e a do ElevenLabs, se usar) fica em
-  **`%APPDATA%\Jarvis\.env`** (`~/.config/jarvis/.env` fora do Windows). Essa pasta é sua,
-  fica fora da pasta do programa e é **protegida** contra as ações da IA (seção 3).
+- **No Windows**, as chaves secretas (Google, ElevenLabs e o token do Spotify) ficam no
+  **Gerenciador de Credenciais do Windows**, com os nomes `Jarvis/GEMINI_API_KEY`,
+  `Jarvis/ELEVENLABS_API_KEY` e `Jarvis/SPOTIFY_REFRESH_TOKEN`. O cofre é protegido pelo
+  próprio Windows (DPAPI), só da sua conta, e a chave não fica em arquivo de texto. Quem
+  tinha a chave no `.env` de uma versão anterior vê a migração automática na primeira
+  abertura: o Jarvis grava no cofre, **confere** que leu de volta e só então tira a linha do
+  `.env`. Se o cofre falhar, a chave continua no `.env` (nunca se perde). Para desligar o
+  cofre (por exemplo, para um Jarvis portátil), defina `JARVIS_SEM_COFRE=sim`.
+- O ID da voz, o modelo e o Client ID do Spotify (que não são segredos), e todas as chaves
+  fora do Windows, ficam em **`%APPDATA%\Jarvis\.env`** (`~/.config/jarvis/.env` fora do
+  Windows). Essa pasta é sua, fica fora da pasta do programa e é **protegida** contra as
+  ações da IA (seção 3).
+- O cofre protege contra quem lê arquivos ou copia a pasta de configurações, mas **não**
+  contra um programa malicioso rodando como o seu usuário (ele consegue pedir a credencial
+  ao Windows, como o Jarvis faz). Use uma chave do Google com cota limitada.
 - Quem é desenvolvedor pode ter também um `.env` na pasta do projeto ou uma variável de
   ambiente `GEMINI_API_KEY`. O `.env` está no `.gitignore` e **nunca** vai para o GitHub; o
   repositório traz só o `.env.example`, sem chave.
@@ -155,8 +167,9 @@ executaria **qualquer** função que a página pedisse, por isso:
   log (ela tem o código de login).
 - Escopos mínimos: ver o player, ver os aparelhos e controlar o player. Nada de playlists,
   biblioteca, perfil ou pagamento.
-- O *refresh token* fica no `.env` do usuário (mesmas regras das outras chaves: escrita
-  atômica, valor só com caracteres seguros, nunca no log; o filtro do log apaga o valor exato).
+- O *refresh token* fica no cofre do Windows (seção 6; fora do Windows, no `.env` do usuário),
+  com as mesmas regras das outras chaves: valor só com caracteres seguros, nunca no log; o
+  filtro do log apaga o valor exato.
   O *access token* fica só na memória. A página da engrenagem nunca recebe o token: só
   "conectado" ou não.
 - Os links que a janela pode abrir continuam numa lista fechada: entraram só

@@ -8,6 +8,19 @@ em [docs/DIARIO.md](docs/DIARIO.md).
 
 ## [Não publicado]
 
+### Segurança
+
+- **Chaves no cofre do Windows:** a chave do Google, a do ElevenLabs e o token do Spotify passam
+  a ficar no Gerenciador de Credenciais (`Jarvis/<NOME>`), e não mais em texto puro no
+  `%APPDATA%\Jarvis\.env`. Novo módulo `jarvis/cofre.py` (`ctypes`/`advapi32`, sem dependência
+  nova). O ID da voz, o modelo e o Client ID do Spotify continuam no `.env`.
+- **Migração automática** na primeira abertura: grava no cofre, confere a leitura e só então tira
+  a chave do `.env`. Se o cofre falhar, a chave fica onde estava. Fora do Windows, ou com
+  `JARVIS_SEM_COFRE=sim`, tudo continua no `.env`.
+- O desinstalador, ao apagar as configurações, também apaga as credenciais do cofre.
+- A ordem de leitura não muda: variável de ambiente, `.env` do projeto (desenvolvedor), cofre e
+  `.env` do usuário (o cofre vale mais que o arquivo).
+
 ### Adicionado
 
 - **Assinatura digital opcional do instalador:** novo `packaging/assinar.ps1`, chamado pelo

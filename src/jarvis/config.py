@@ -199,8 +199,9 @@ def _fontes(env_file: Path | None, env_usuario: Path | None) -> _Fontes:
     if env_usuario is None:
         from jarvis import armazenamento
 
-        env_usuario = armazenamento.caminho_env_usuario()
-    usuario = _ler_dotenv(env_usuario)
+        usuario = armazenamento.ler_env_usuario()  # .env do usuario + chaves do cofre do Windows
+    else:
+        usuario = _ler_dotenv(env_usuario)
     return _Fontes([("ambiente", dict(os.environ)), ("projeto", projeto), ("usuario", usuario)])
 
 

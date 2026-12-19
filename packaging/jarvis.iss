@@ -97,6 +97,17 @@ begin
            'Apague manualmente só os arquivos do Jarvis.', mbError, MB_OK);
 end;
 
+// As chaves ficam no Gerenciador de Credenciais do Windows com o nome Jarvis/<NOME>
+// (jarvis\cofre.py). Ao apagar as configuracoes, apaga tambem estas credenciais.
+procedure ApagarCredenciais();
+var
+  Codigo: Integer;
+begin
+  Exec(ExpandConstant('{sys}\cmdkey.exe'), '/delete:Jarvis/GEMINI_API_KEY', '', SW_HIDE, ewWaitUntilTerminated, Codigo);
+  Exec(ExpandConstant('{sys}\cmdkey.exe'), '/delete:Jarvis/ELEVENLABS_API_KEY', '', SW_HIDE, ewWaitUntilTerminated, Codigo);
+  Exec(ExpandConstant('{sys}\cmdkey.exe'), '/delete:Jarvis/SPOTIFY_REFRESH_TOKEN', '', SW_HIDE, ewWaitUntilTerminated, Codigo);
+end;
+
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   PastaConfig: String;
@@ -107,12 +118,13 @@ begin
     if DirExists(PastaConfig) and (not UninstallSilent) then
     begin
       if MsgBox('Deseja apagar também as suas configurações do Jarvis?' + #13#10 + #13#10 +
-                'Isso inclui a sua chave do Google, as preferências (voz, nome, visual) e os logs, em:' + #13#10 +
+                'Isso inclui as suas chaves (também no Gerenciador de Credenciais do Windows), as preferências (voz, nome, visual) e os logs, em:' + #13#10 +
                 PastaConfig + #13#10 + #13#10 +
                 'Escolha "Não" para mantê-las (útil se for instalar de novo).',
                 mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES then
       begin
         DelTree(PastaConfig, True, True, True);
+        ApagarCredenciais();
       end;
     end;
   end;
